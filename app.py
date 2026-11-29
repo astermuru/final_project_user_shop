@@ -9,6 +9,10 @@ UPLOAD_FOLDER = "static/aploads"
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 secret_key_user = "lolemo555999"
 
+
+
+
+
 @app.route("/")
 def index():
     products = database.get_products()
@@ -274,6 +278,27 @@ def checkout():
 def clear_cart():
     session["cart"] = {}
     return redirect(url_for("index"))
+
+
+CATEGORY_RU = {
+    "electronics": "Электроника",
+    "food products": "Продовольственные товары",
+    "clothes": "Одежда",
+    "shoes": "Обувь",
+    "children's products": "Детские товары",
+    "care cosmetics": "Уходовая косметика",
+    "pet supplies": "Зоотовары",
+    "construction and renovation": "Строительство и ремонт",
+    "pharmacy": "Аптека",
+    "accessories": "Аксессуары",
+    "hobby": "Хобби",
+}
+
+@app.template_filter("ru_category")
+def ru_category(name):
+    if not name:
+        return name
+    return CATEGORY_RU.get(name, name)
 
 
 if __name__ == "__main__":
