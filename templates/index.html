@@ -58,12 +58,12 @@
             <div class="catalog-sidebar">
                 <h3>Каталог</h3>
                 <ul class="catalog-list">
-                    <li><a href="{{ url_for('index') }}" {% if not cur_type or cur_type == 'all' %}class="active"{% endif %}>All Products</a></li>
+                    <li><a href="{{ url_for('index') }}" {% if not cur_type or cur_type == 'all' %}class="active"{% endif %}>Все товары</a></li>
                     {% for type in type_products %}
                     <li>
                         <a href="{{ url_for('index', type_products=type[0]) }}" 
                         {% if cur_type == type[0]|string %}class="active"{% endif %}>
-                            {{ type[1] }}
+                            {{ type[1]|ru_category }}
                         </a>
                     </li>
                     {% endfor %}
@@ -77,7 +77,7 @@
                     {% else %}
                         {% for type in type_products %}
                             {% if type[0] == cur_type|int %}
-                                {{ type[1] }}
+                                {{ type[1]|ru_category }}
                             {% endif %}
                         {% endfor %}
                     {% endif %}
@@ -89,7 +89,7 @@
                                 <div class="product">
                                     <h3>{{ product[1] }}</h3>
                                     
-                                    <p>{{ product[3] }}</p>
+                                    <p>{{ product[3]|ru_category }}</p>
                                     <p>Цена: {{ product[2] }} руб.</p>
                                     <p class="product-description">Описание: {{ product[5] }}</p>
                                     {% if product[6] %}
