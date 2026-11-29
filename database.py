@@ -147,7 +147,13 @@ def get_type_products(type_products):
     conn = sqlite3.connect("shop.db")
     cursor = conn.cursor()
         
-    cursor.execute("""SELECT * FROM products WHERE type_products = ? """, (type_products, ))
+    cursor.execute("""
+        SELECT products.id, products.name, products.price, Type_products.name, products.user_id, products.description, products.image 
+        FROM products 
+        JOIN Type_products ON products.type_products = Type_products.id 
+        JOIN user ON products.user_id = user.id 
+        WHERE products.type_products = ?
+    """, (type_products, ))
     
     products = cursor.fetchall()
 
